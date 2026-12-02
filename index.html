@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教練式領導力：成功主管心領導｜7小時企業內訓實戰工作坊｜林祖威教練</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1E3A5F',
+              900: '#142842',
+            },
+            amber: {
+              600: '#D97706',
+              700: '#B45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-600 selection:text-white">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-navy-800 text-white flex items-center justify-center font-black text-lg tracking-tighter group-hover:bg-amber-600 transition">
+          L4E
+        </div>
+        <div>
+          <div class="font-bold text-navy-900 text-sm sm:text-base leading-tight">教練式領導力</div>
+          <div class="text-[11px] text-slate-500">Leading4Elite × 精萃提問</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-navy-800 transition">課程全景</a>
+        <div class="relative group">
+          <button class="flex items-center gap-1 hover:text-navy-800 transition py-2">
+            <span>五大課程單元</span>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="nav-dropdown" class="absolute left-0 mt-0 w-72 bg-white rounded-xl shadow-xl border border-slate-100 py-2 hidden group-hover:block">
+            <!-- JS 動態填入單元選單 -->
+          </div>
+        </div>
+        <a href="#home" onclick="navigateTo('home', 'methodology'); return false;" class="hover:text-navy-800 transition">教學設計</a>
+        <a href="#home" onclick="navigateTo('home', 'instructor'); return false;" class="hover:text-navy-800 transition">關於講師</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openConsultModal()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg shadow-sm transition">
+          預約企業內訓諮詢
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容容器 -->
+  <main id="app-container" class="min-h-[calc(100vh-140px)]">
+    <!-- 由 JS 渲染主頁或單元子頁面 -->
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-navy-900 text-slate-300 border-t border-navy-800 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-3 gap-8">
+      <div>
+        <div class="text-white font-bold text-lg mb-2">林祖威教練｜Leading4Elite</div>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          專注於企業高管教練、主管領導力培育與組織對話文化建構。協助主管從「指令控制」轉型為「賦能引導」，打造高當責團隊。
+        </p>
+      </div>
+      <div>
+        <div class="text-white font-bold text-sm uppercase tracking-wider mb-3">課程模組快速導覽</div>
+        <ul id="footer-modules" class="space-y-2 text-sm text-slate-400">
+          <!-- JS 動態填入 -->
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-bold text-sm uppercase tracking-wider mb-3">企業內訓與客製化邀約</div>
+        <p class="text-sm text-slate-400 mb-4">可依貴司主管層級、產業特性與績效制度調整演練個案。</p>
+        <button onclick="openConsultModal()" class="w-full sm:w-auto bg-white text-navy-900 hover:bg-slate-100 font-bold text-sm px-5 py-2.5 rounded-lg transition">
+          索取完整課綱與內訓報價
+        </button>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+      © 2026 Leading4Elite 精萃提問｜林祖威教練. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- 企業內訓諮詢彈窗（內建 Netlify Forms 支援） -->
+  <div id="consult-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-100 overflow-hidden fade-in">
+      <div class="bg-navy-800 px-6 py-4 flex items-center justify-between text-white">
+        <div>
+          <h3 class="font-bold text-lg">預約企業內訓諮詢</h3>
+          <p class="text-xs text-slate-300">《教練式領導力：成功主管心領導》7 小時工作坊</p>
+        </div>
+        <button onclick="closeConsultModal()" class="text-slate-300 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form name="corporate-training-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" name="form-name" value="corporate-training-inquiry" />
+        <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">企業名稱 *</label>
+            <input type="text" name="company" required placeholder="例：鴻源／竹陞科技" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">聯絡人姓名與職稱 *</label>
+            <input type="text" name="contact_name" required placeholder="例：王小姐 / HRD" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy-800" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">企業 Email *</label>
+            <input type="email" name="email" required placeholder="hr@company.com" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">聯絡電話 *</label>
+            <input type="tel" name="phone" required placeholder="0912-345-678" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy-800" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">關注單元或受訓對象</label>
+          <input type="text" id="inquiry-topic" name="topic" value="全套 7 小時《教練式領導力》內訓規劃" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:outline-none focus:border-navy-800" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">補充需求（預計人數、期望檔期、團隊現況痛點）</label>
+          <textarea name="message" rows="3" placeholder="例如：預計 25 位新任與中階主管，希望強化績效面談與跨部門當責對話..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy-800"></textarea>
+        </div>
+
+        <div id="form-feedback" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-800 font-medium"></div>
+
+        <div class="pt-2 flex justify-end gap-3">
+          <button type="button" onclick="closeConsultModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">取消</button>
+          <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-6 py-2 rounded-lg shadow transition">送出諮詢需求</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-navy-900 text-white text-xs font-medium px-4 py-3 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 【課綱與 YouTube 短影音設定區】
+     * 未來錄製好《精萃提問》YouTube 短影音後，只需將網址中的 11 碼影片 ID
+     * 填入對應單元的 youtubeId 欄位（例如：youtubeId: 'dQw4w9WgXcQ'），
+     * 該單元子頁面就會自動啟用無廣告追蹤的 YouTube 播放器！
+     * ============================================================================
+     */
+    const syllabusData = [
+      {
+        id: 'module-1',
+        number: '01',
+        title: '教練式領導的核心思維',
+        duration: '60 min',
+        ratio: '觀念拆解 40% ＋ 思維辨析討論 60%',
+        youtubeId: '', // ← 未來請在此填入 YouTube 影片 ID
+        videoPreviewTitle: '【精萃提問精華預告】主管越努力給答案，為什麼部屬越不願扛責任？',
+        videoSummary: '拆解傳統「指令－控制」與現代「引導－發展」的本質差異，幫助主管在績效考核者與內部教練的雙重角色間取得平衡。',
+        coreObjective: '主管不只是執行績效考核，而是透過有效對話，讓部屬主動承擔責任與挑戰。',
+        keyQuestion: '「主管該如何讓部屬『願意』承擔責任，而不只是被動服從指令？」',
+        topics: [
+          {
+            heading: '教練式領導 vs. 傳統管理',
+            detail: '比較「指令－控制（Command & Control）」與「引導－發展（Guide & Develop）」在團隊執行力、創新度與人才留任上的長期差異。'
+          },
+          {
+            heading: '主管的雙重角色轉換',
+            detail: '釐清「績效管理者（設定標準、檢核成果）」與「內部教練（激發潛能、排除盲點）」的情境切換時機。'
+          },
+          {
+            heading: '啟動部屬當責的心理機制',
+            detail: '探討命令如何削弱內在動機，以及教練式對話如何建立部屬對任務的「擁有感（Ownership）」。'
+          }
+        ],
+        activities: [
+          '管理現況自我診斷：盤點日常對話中「給答案」與「問問題」的比例',
+          '小組思維辨析：從實際職場困境出發，找出讓部屬主動扛責的關鍵轉折點'
+        ],
+        takeaways: [
+          '能精準辨識日常管理情境何時該下達指令、何時該啟動教練引導。',
+          '建立「不急著幫部屬解決問題，而是幫部屬學會解決問題」的領導心態。'
+        ]
+      },
+      {
+        id: 'module-2',
+        number: '02',
+        title: '引領人員協作',
+        duration: '90 min',
+        ratio: '架構解析 35% ＋ 情境教導實作 65%',
+        youtubeId: '', // ← 未來請在此填入 YouTube 影片 ID
+        videoPreviewTitle: '【精萃提問精華預告】面對不同成熟度的部屬，如何做到因材施教？',
+        videoSummary: '從「指導者」轉變為「促動者」，依據成員的學習風格與任務成熟度，拆解工作教導步驟並給予精準支持。',
+        coreObjective: '透過有方向地引導部屬自主尋找解決方案，讓主管角色從「指導者」轉變為「促動者」。',
+        keyQuestion: '「如何針對不同能力與意願狀態的成員，設計既能達成結果又能培育人才的協作過程？」',
+        topics: [
+          {
+            heading: '有效教導：學習風格與步驟拆解',
+            detail: '覺察不同成員的資訊接收與學習偏好，將複雜任務拆解為可觀察、可練習、可檢核的結構化教導步驟。'
+          },
+          {
+            heading: '指導培育：肯定、支持與回饋手法',
+            detail: '在部屬嘗試新方法或遭遇挫折時，運用具體肯定的力量穩住信心，並提供恰到好處的資源支持。'
+          },
+          {
+            heading: '協助不同狀態成員發展',
+            detail: '結合「結果導向」與「過程設計」，針對高意願低能力（新手）與高能力低意願（資深）成員調整促動策略。'
+          }
+        ],
+        activities: [
+          '工作教導步驟拆解演練：挑選一項部門核心任務，設計引導式教導腳本',
+          '不同狀態成員案例研討：制定差異化的跟進與授權策略'
+        ],
+        takeaways: [
+          '學會把「你應該這樣做」轉化為結構化的引導步驟，降低重複教導的時間成本。',
+          '能根據部屬當下的能力與意願狀態，動態調整授權深度與支持頻率。'
+        ]
+      },
+      {
+        id: 'module-3',
+        number: '03',
+        title: '建立高效能的教練對話',
+        duration: '90 min',
+        ratio: '模型講解 30% ＋ 雙模式對話實作 70%',
+        youtubeId: '', // ← 未來請在此填入 YouTube 影片 ID
+        videoPreviewTitle: '【精萃提問精華預告】5 階段教練對話模型：讓 15 分鐘 1-on-1 產生真實行動',
+        videoSummary: '現場對比「命令式對話」與「教練式對話」對部屬心理防衛與思考深度的真實衝擊，掌握五階段對話結構。',
+        coreObjective: '建立系統化的教練對話架構，讓主管在日常工作討論與績效面談中都能穩健引導。',
+        keyQuestion: '「一場能真正改變部屬行為的教練對話，應該遵循什麼樣的推進節奏？」',
+        topics: [
+          {
+            heading: '有效教練對話的五階段模型',
+            detail: '完整掌握「準備（定焦）→ 啟動（建立安全感）→ 互動（探索選項）→ 行動（承諾步驟）→ 跟進（檢核支持）」五步驟。'
+          },
+          {
+            heading: '三大關鍵技巧：傾聽、提問、回饋',
+            detail: '訓練深層傾聽（聽出事實背後的情緒與假設），並將傾聽到的線索轉化為推進思考的提問與回饋。'
+          },
+          {
+            heading: '對話氛圍營造與信任建立',
+            detail: '消除績效面談中的防禦心理，讓部屬願意坦誠暴露工作卡點與真實困難。'
+          }
+        ],
+        activities: [
+          '實作演練：兩兩一組體驗「命令式 vs. 教練式」對話的心理感受與產出差異',
+          '五階段對話流程跑位練習：運用真實工作議題進行完整 15 分鐘對話演練'
+        ],
+        takeaways: [
+          '帶走一套可直接套用於週會、1-on-1 與績效輔導的「五階段對話檢核表」。',
+          '親身體驗並戒除「還沒聽完就急著給建議」的慣性反應。'
+        ]
+      },
+      {
+        id: 'module-4',
+        number: '04',
+        title: '掌握提問與回饋技巧',
+        duration: '90 min',
+        ratio: '技巧拆解 35% ＋ 句型改寫與演練 65%',
+        youtubeId: '', // ← 未來請在此填入 YouTube 影片 ID
+        videoPreviewTitle: '【精萃提問精華預告】把「為什麼又沒做好？」換成這 3 句賦能提問',
+        videoSummary: '掌握開放式與賦能提問句型，並運用「觀察、影響、期望」三要素給予不傷和氣卻能精準糾偏的即時回饋。',
+        coreObjective: '透過精準「提問」與建設性「回饋」引導部屬自我覺察並提升績效，而非直接提供解法。',
+        keyQuestion: '「如何問出讓部屬開始深度思考的問題？又如何說出讓部屬願意聽進去的糾偏回饋？」',
+        topics: [
+          {
+            heading: '提問技巧：開放 vs. 封閉提問',
+            detail: '辨識容易引發防衛的「為什麼」質問句，轉換為聚焦未來與行動的「什麼（What）」與「如何（How）」開放式提問。'
+          },
+          {
+            heading: '賦能提問（Empowering Questions）',
+            detail: '運用高含金量的賦能問題拓展部屬視角，激發其自主規劃與問題解決的當責感。'
+          },
+          {
+            heading: '即時回饋的三個核心要素與心理機制',
+            detail: '掌握「觀察（客觀事實）→ 影響（對團隊/目標的後果）→ 期望（未來具體行為）」三步驟，理解部屬接受回饋的心理防線。'
+          }
+        ],
+        activities: [
+          '質問句大改造：將 5 個常見主管口頭禪改寫為高賦能提問',
+          '即時回饋三要素演練：針對「專案延遲」與「跨部門溝通摩擦」進行回饋模擬'
+        ],
+        takeaways: [
+          '擁有一份隨手可查的《主管高賦能提問句庫》，面對部屬卡關時不再詞窮。',
+          '能用對事不對人的「觀察－影響－期望」公式，在黃金時間點給予修正回饋。'
+        ]
+      },
+      {
+        id: 'module-5',
+        number: '05',
+        title: '教練對話案例演練',
+        duration: '90 min',
+        ratio: '高擬真情境模擬 75% ＋ 講師精準點評 25%',
+        youtubeId: '', // ← 未來請在此填入 YouTube 影片 ID
+        videoPreviewTitle: '【精萃提問精華預告】績效面談實戰拆解：當資深員工說「這沒辦法改」時怎麼辦？',
+        videoSummary: '整合全天所學，透過企業真實績效對話情境模擬與同儕觀察回饋，確保每一位主管都能將技巧帶回職場落地。',
+        coreObjective: '透過高擬真情境模擬，整合運用教練技巧提升部屬績效動能，為日常與年度「績效管理」奠定堅實基礎。',
+        keyQuestion: '「當面對績效落後、抗拒改變或缺乏動能的部屬時，如何整合提問與回饋促成改變？」',
+        topics: [
+          {
+            heading: '實戰演練：主管與部屬的績效對話',
+            detail: '針對目標設定對齊、期中績效落後輔導、潛力人才發展等高頻管理場景進行角色扮演。'
+          },
+          {
+            heading: '分組討論：有效 vs. 無效的教練對話模式',
+            detail: '透過同儕觀察員視角，客觀記錄對話中的關鍵轉折點，辨識容易落入的說教或誘導陷阱。'
+          },
+          {
+            heading: '講師回饋與個人行動計畫',
+            detail: '林祖威教練針對各組演練盲點提供一對一精準調整方向，協助學員擬定課後 30 天實踐承諾。'
+          }
+        ],
+        activities: [
+          '三人小組輪流演練（主管／部屬／觀察員）：完整演練一場高難度績效對話',
+          '全班對話模式診斷與講師現場示範調整'
+        ],
+        takeaways: [
+          '完成至少兩輪高強度實戰演練與同儕回饋，消除「上課聽得懂、回去不敢用」的落差。',
+          '產出一份針對自己團隊成員的《課後首場教練對話行動計畫》。'
+        ]
+      }
+    ];
+
+    let simulatedVideoMode = false;
+
+    function initNavigation() {
+      const dropdown = document.getElementById('nav-dropdown');
+      const footerList = document.getElementById('footer-modules');
+
+      dropdown.innerHTML = syllabusData.map(m => `
+        <a href="#${m.id}" onclick="navigateTo('${m.id}'); return false;" class="flex items-start gap-3 px-4 py-2.5 hover:bg-slate-50 transition">
+          <span class="text-xs font-black text-amber-600 bg-amber-50 px-2 py-0.5 rounded mt-0.5">${m.number}</span>
+          <div>
+            <div class="text-sm font-bold text-navy-900">${m.title}</div>
+            <div class="text-[11px] text-slate-500">${m.duration}</div>
+          </div>
+        </a>
+      `).join('');
+
+      footerList.innerHTML = syllabusData.map(m => `
+        <li>
+          <a href="#${m.id}" onclick="navigateTo('${m.id}'); return false;" class="hover:text-white transition flex items-center gap-2">
+            <span class="text-amber-500 font-bold text-xs">${m.number}</span>
+            <span>${m.title}（${m.duration}）</span>
+          </a>
+        </li>
+      `).join('');
+    }
+
+    function renderHome(scrollTargetId = null) {
+      const container = document.getElementById('app-container');
+      container.innerHTML = `
+        <div class="fade-in">
+          <!-- Hero 首屏 -->
+          <section class="bg-navy-900 text-white relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 relative z-10">
+              <div class="inline-flex items-center gap-2 bg-navy-800 border border-slate-700 text-amber-400 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
+                <span>企業內訓實戰工作坊</span>
+                <span>•</span>
+                <span>一日 7 小時（420 分鐘高互動演練）</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight max-w-4xl mb-6">
+                教練式領導力：<br class="sm:hidden" />
+                <span class="text-amber-400">讓績效管理從「考核壓力」轉化為「團隊成長動能」</span>
+              </h1>
+              <p class="text-slate-300 text-base sm:text-xl max-w-3xl leading-relaxed mb-8">
+                專為待升、新任與各階層主管設計。透過<strong>提問、傾聽與即時回饋</strong>三大核心教練技巧，協助主管擺脫「事必躬親給答案」的困境，激發部屬主動承擔責任，打造高當責團隊文化。
+              </p>
+              <div class="flex flex-wrap items-center gap-4">
+                <button onclick="openConsultModal()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition text-sm sm:text-base">
+                  預約企業內訓與客製化評估
+                </button>
+                <a href="#syllabus-overview" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-7 py-3.5 rounded-xl transition text-sm sm:text-base">
+                  瀏覽 5 大課程單元與試看影音 ↓
+                </a>
+              </div>
+
+              <!-- 關鍵數據背書 -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 pt-8 border-t border-slate-800">
+                <div>
+                  <div class="text-2xl sm:text-3xl font-black text-white">7 小時</div>
+                  <div class="text-xs text-slate-400 mt-1">濃縮高密度實戰工作坊</div>
+                </div>
+                <div>
+                  <div class="text-2xl sm:text-3xl font-black text-amber-400">5 大模組</div>
+                  <div class="text-xs text-slate-400 mt-1">思維到對話落地的完整路徑</div>
+                </div>
+                <div>
+                  <div class="text-2xl sm:text-3xl font-black text-white">65%+ 演練</div>
+                  <div class="text-xs text-slate-400 mt-1">情境角色扮演與同儕回饋</div>
+                </div>
+                <div>
+                  <div class="text-2xl sm:text-3xl font-black text-amber-400">即學即用</div>
+                  <div class="text-xs text-slate-400 mt-1">可直接套用於 1-on-1 與績效面談</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 企業痛點與轉型對比 -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+              <div class="text-xs font-bold text-amber-600 uppercase tracking-wider mb-2">WHY COACHING LEADERSHIP</div>
+              <h2 class="text-2xl sm:text-3xl font-black text-navy-900">為什麼企業主管需要「教練式領導對話」？</h2>
+              <p class="text-slate-600 text-sm sm:text-base mt-3">當環境變化加速，只靠主管單打獨鬥下指令已無法帶出高績效團隊。</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="inline-block bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full mb-4">傳統「指令－控制」管理困境</div>
+                <ul class="space-y-3.5 text-sm sm:text-base text-slate-600">
+                  <li class="flex items-start gap-3">
+                    <span class="text-rose-500 font-bold mt-0.5">✕</span>
+                    <span><strong>主管累死、部屬等指令：</strong>部屬遇到問題就丟回給主管，缺乏主動思考與解決問題的意願。</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-rose-500 font-bold mt-0.5">✕</span>
+                    <span><strong>績效面談流於打分數：</strong>考核變成單向檢討與防衛，談完後團隊行為依舊沒有改變。</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-rose-500 font-bold mt-0.5">✕</span>
+                    <span><strong>糾偏回饋引發對立：</strong>主管急著指出錯誤，卻讓部屬產生抗拒心理，破壞團隊信任感。</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-navy-800 text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+                <div class="inline-block bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-4">導入「教練式領導對話」後的轉變</div>
+                <ul class="space-y-3.5 text-sm sm:text-base text-slate-100">
+                  <li class="flex items-start gap-3">
+                    <span class="text-amber-400 font-bold mt-0.5">✓</span>
+                    <span><strong>從給答案轉向高賦能提問：</strong>引導部屬自己想出解法，建立真正的任務當責感（Ownership）。</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-amber-400 font-bold mt-0.5">✓</span>
+                    <span><strong>日常對話即績效輔導：</strong>運用五階段對話模型，讓每一次 1-on-1 都成為人才成長的推進器。</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-amber-400 font-bold mt-0.5">✓</span>
+                    <span><strong>有溫度的精準回饋：</strong>掌握「觀察、影響、期望」三要素，讓部屬願意聽、聽得進、做得到。</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 四大核心課程效益 -->
+          <section class="bg-white border-y border-slate-200 py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+              <div class="mb-10">
+                <div class="text-xs font-bold text-amber-600 uppercase tracking-wider mb-2">EXPECTED ROI & OUTCOMES</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-900">四大核心課程效益（適用對象：待升／新任／各階層主管）</h2>
+              </div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="w-10 h-10 rounded-lg bg-navy-800 text-amber-400 font-black flex items-center justify-center mb-4">01</div>
+                  <h3 class="font-bold text-navy-900 text-lg mb-2">建立教練式領導思維</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">透過有效提問與對話，讓部屬主動承擔責任，大幅減少對主管命令指示的依賴。</p>
+                </div>
+                <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="w-10 h-10 rounded-lg bg-navy-800 text-amber-400 font-black flex items-center justify-center mb-4">02</div>
+                  <h3 class="font-bold text-navy-900 text-lg mb-2">提升績效對話能力</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">掌握目標設定、即時回饋與發展對話技巧，讓績效管理不再只是考核，而是持續成長的過程。</p>
+                </div>
+                <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="w-10 h-10 rounded-lg bg-navy-800 text-amber-400 font-black flex items-center justify-center mb-4">03</div>
+                  <h3 class="font-bold text-navy-900 text-lg mb-2">強化溝通與信任關係</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">運用深層傾聽與心理安全感營造技巧，提升主管與部屬的互信，打造高效能團隊文化。</p>
+                </div>
+                <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="w-10 h-10 rounded-lg bg-navy-800 text-amber-400 font-black flex items-center justify-center mb-4">04</div>
+                  <h3 class="font-bold text-navy-900 text-lg mb-2">激發員工成長動能</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">透過清晰的目標對齊與績效發展計畫，讓成員看見成長方向，進而帶動整體團隊績效。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 五大課程單元總覽（可點擊進入獨立子頁面） -->
+          <section id="syllabus-overview" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+              <div>
+                <div class="text-xs font-bold text-amber-600 uppercase tracking-wider mb-2">7-HOUR CURRICULUM ARCHITECTURE</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-900">五大課程單元與時間配置（共 7 小時）</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">點擊任一單元卡片，可進入該單元專屬介紹頁查看詳細教學拆解與講師精華影音。</p>
+              </div>
+              <div class="text-xs font-medium text-slate-500 bg-white px-3.5 py-2 rounded-lg border border-slate-200">
+                總時數：60m + 90m × 4 = 420 分鐘
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              ${syllabusData.map(m => `
+                <div onclick="navigateTo('${m.id}')" class="group cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-2xl p-6 transition shadow-sm hover:shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                  <div class="flex items-start gap-4 sm:gap-5">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-navy-800 group-hover:bg-amber-600 text-white flex flex-col items-center justify-center shrink-0 transition">
+                      <span class="text-[10px] uppercase tracking-wider opacity-80">UNIT</span>
+                      <span class="text-lg sm:text-xl font-black leading-none">${m.number}</span>
+                    </div>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                        <h3 class="text-lg sm:text-xl font-black text-navy-900 group-hover:text-amber-700 transition">${m.title}</h3>
+                        <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md">${m.duration}</span>
+                        ${m.youtubeId ? '<span class="text-xs font-bold bg-rose-50 text-rose-600 px-2.5 py-0.5 rounded-md">▶ 含講師導讀影片</span>' : ''}
+                      </div>
+                      <p class="text-sm text-slate-600 mb-3">${m.coreObjective}</p>
+                      <div class="flex flex-wrap gap-2">
+                        ${m.topics.map(t => `<span class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md">${t.heading}</span>`).join('')}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="shrink-0 flex items-center justify-end">
+                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-800 group-hover:text-amber-600 transition">
+                      <span>查看單元詳情與影音</span>
+                      <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- 五大教學手法 -->
+          <section id="methodology" class="bg-slate-100 border-t border-slate-200 py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+              <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="text-xs font-bold text-amber-600 uppercase tracking-wider mb-2">HIGH-ENGAGEMENT DESIGN</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-900">拒絕單向填鴨：確保主管「即學即用」的五大教學手法</h2>
+              </div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                ${[
+                  { step: '01', name: '引導說明', desc: '講師精準拆解核心概念與對話架構，幫助忙碌的主管快速掌握重點。' },
+                  { step: '02', name: '實例分享', desc: '透過貼近台灣企業現場的真實管理案例，理解教練式領導的應用脈絡。' },
+                  { step: '03', name: '角色扮演', desc: '高度擬真的績效對話場景演練，讓主管在安全環境中練習新行為。' },
+                  { step: '04', name: '個案研討', desc: '針對常見的部屬推責、績效低落等挑戰，集思廣益拆解最佳引導策略。' },
+                  { step: '05', name: '同儕演練', desc: '分組進行教練式對話，透過觀察員機制互相給予客觀回饋，確保技能落地。' }
+                ].map(item => `
+                  <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="text-xs font-black text-amber-600 mb-2">METHOD ${item.step}</div>
+                    <h3 class="font-bold text-navy-900 text-base mb-2">${item.name}</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 講師介紹與品牌區塊 -->
+          <section id="instructor" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16">
+            <div class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-sm flex flex-col md:flex-row items-center gap-8">
+              <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-navy-800 text-white flex flex-col items-center justify-center shrink-0 shadow-inner">
+                <span class="text-3xl sm:text-4xl font-black tracking-tight">林祖威</span>
+                <span class="text-xs text-amber-400 font-bold mt-1">Coach Wesley</span>
+              </div>
+              <div class="flex-1">
+                <div class="inline-block bg-amber-50 text-amber-700 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                  Leading4Elite 創辦人 ｜ 精萃提問 (@EssentialCoaching_Wesley)
+                </div>
+                <h2 class="text-2xl font-black text-navy-900 mb-3">關於林祖威教練</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
+                  專精於<strong>企業高管教練、教練式領導力工作坊、績效目標設定與回饋、專案溝通與衝突管理</strong>。擅長將國際領導力與建構主義教練理論，轉化為台灣企業主管「聽得懂、練得會、帶得走」的實戰對話工具，協助企業建立自主當責的高績效組織文化。
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <button onclick="openConsultModal()" class="bg-navy-800 hover:bg-navy-900 text-white text-sm font-bold px-5 py-2.5 rounded-lg transition">
+                    洽詢內訓檔期與客製化需求
+                  </button>
+                  <button onclick="navigateTo('module-1')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 text-sm font-bold px-5 py-2.5 rounded-lg transition">
+                    從單元一深度瀏覽課綱 →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+
+      if (scrollTargetId) {
+        setTimeout(() => {
+          const el = document.getElementById(scrollTargetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderModulePage(moduleId) {
+      const idx = syllabusData.findIndex(m => m.id === moduleId);
+      if (idx === -1) {
+        renderHome();
+        return;
+      }
+      const m = syllabusData[idx];
+      const prevModule = idx > 0 ? syllabusData[idx - 1] : null;
+      const nextModule = idx < syllabusData.length - 1 ? syllabusData[idx + 1] : null;
+
+      // 決定顯示真實 YouTube 影片或預留版位
+      const activeYoutubeId = m.youtubeId || (simulatedVideoMode ? 'dQw4w9WgXcQ' : '');
+
+      const container = document.getElementById('app-container');
+      container.innerHTML = `
+        <div class="fade-in max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+          <!-- 麵包屑與分享連結按鈕 -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200">
+            <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+              <a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-navy-800 font-medium">課程主頁</a>
+              <span>/</span>
+              <span class="text-navy-900 font-bold">單元 ${m.number}：${m.title}</span>
+            </nav>
+            <button onclick="copyShareLink('${m.id}', '${m.title}')" class="inline-flex items-center gap-1.5 text-xs font-bold bg-white hover:bg-slate-100 text-navy-800 border border-slate-300 px-3.5 py-2 rounded-lg shadow-sm transition">
+              <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              <span>複製本單元專屬網址給 HR</span>
+            </button>
+          </div>
+
+          <!-- 單元標題與核心資訊卡 -->
+          <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-10 mb-8 shadow-md">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="bg-amber-600 text-white text-xs font-black px-3 py-1 rounded-md tracking-wider">UNIT ${m.number}</span>
+              <span class="bg-navy-800 border border-slate-700 text-slate-200 text-xs font-bold px-3 py-1 rounded-md">授課時長：${m.duration}</span>
+              <span class="bg-navy-800 border border-slate-700 text-amber-300 text-xs font-bold px-3 py-1 rounded-md">${m.ratio}</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black mb-4">${m.title}</h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">${m.coreObjective}</p>
+            <div class="bg-navy-800/90 border-l-4 border-amber-500 p-4 rounded-r-xl">
+              <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">本單元核心關鍵問題</div>
+              <div class="text-sm sm:text-base font-bold text-white">${m.keyQuestion}</div>
+            </div>
+          </div>
+
+          <!-- YouTube 短影音展示區 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <h2 class="text-lg font-black text-navy-900">講師精華短影音導讀（精萃提問 YouTube 頻道）</h2>
+              </div>
+              ${!m.youtubeId ? `
+                <button onclick="toggleSimulatedVideo('${m.id}')" class="text-xs font-medium text-slate-500 hover:text-navy-800 underline">
+                  ${simulatedVideoMode ? '關閉模擬播放器' : '預覽：模擬填入 YouTube 影片後的效果'}
+                </button>
+              ` : ''}
+            </div>
+
+            ${activeYoutubeId ? `
+              <div class="aspect-video w-full rounded-xl overflow-hidden bg-slate-900 shadow-inner mb-4">
+                <iframe
+                  class="w-full h-full"
+                  src="https://www.youtube-nocookie.com/embed/${activeYoutubeId}?rel=0"
+                  title="${m.title} - 林祖威教練"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">${m.videoSummary}</p>
+            ` : `
+              <div class="rounded-xl bg-slate-50 border-2 border-dashed border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+                <div class="w-16 h-16 rounded-2xl bg-navy-800 text-amber-400 flex items-center justify-center shrink-0 shadow">
+                  <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <div class="flex-1 text-center sm:text-left">
+                  <div class="text-xs font-bold text-amber-600 mb-1">精華微課影片建置中（已預留 YouTube 嵌入接口）</div>
+                  <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">${m.videoPreviewTitle}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">${m.videoSummary}</p>
+                </div>
+              </div>
+            `}
+          </div>
+
+          <!-- 教學知識模組與實作活動拆解 -->
+          <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+              <h2 class="text-lg font-black text-navy-900 mb-5 flex items-center gap-2">
+                <span class="w-1.5 h-5 bg-amber-600 rounded-full"></span>
+                <span>核心教學內容拆解</span>
+              </h2>
+              <div class="space-y-5">
+                ${m.topics.map((t, i) => `
+                  <div class="pb-5 ${i !== m.topics.length - 1 ? 'border-b border-slate-100' : ''}">
+                    <h3 class="font-bold text-navy-900 text-base mb-1.5">${i + 1}. ${t.heading}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">${t.detail}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <!-- 課堂實作演練 -->
+              <div class="bg-amber-50/70 rounded-2xl border border-amber-200/80 p-6">
+                <h2 class="text-base font-black text-navy-900 mb-4">課堂實作與互動演練</h2>
+                <ul class="space-y-3 text-sm text-slate-700">
+                  ${m.activities.map(act => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-amber-600 font-black mt-0.5">●</span>
+                      <span class="leading-relaxed">${act}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <!-- 課後行為改變指標 -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h2 class="text-base font-black text-navy-900 mb-4">課後行為改變指標（HR 簽呈適用）</h2>
+                <ul class="space-y-3 text-sm text-slate-600">
+                  ${m.takeaways.map(tk => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                      <span class="leading-relaxed">${tk}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 單元專屬諮詢行動呼籲 -->
+          <div class="bg-navy-800 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 mb-10">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold mb-1">希望針對「${m.title}」為貴司主管設計內訓？</h3>
+              <p class="text-xs sm:text-sm text-slate-300">我們可依據貴司的實際管理案例，客製化調整演練腳本與授課時數。</p>
+            </div>
+            <button onclick="openConsultModal('單元 ${m.number}：${m.title}')" class="shrink-0 bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow transition">
+              諮詢本單元內訓規劃
+            </button>
+          </div>
+
+          <!-- 上一單元 / 下一單元導覽 -->
+          <div class="grid grid-cols-2 gap-4">
+            ${prevModule ? `
+              <button onclick="navigateTo('${prevModule.id}')" class="text-left bg-white hover:border-navy-800 border border-slate-200 p-4 rounded-xl transition">
+                <div class="text-xs text-slate-400 mb-1">← 上一單元</div>
+                <div class="text-sm font-bold text-navy-900">單元 ${prevModule.number}：${prevModule.title}</div>
+              </button>
+            ` : `
+              <button onclick="navigateTo('home')" class="text-left bg-white hover:border-navy-800 border border-slate-200 p-4 rounded-xl transition">
+                <div class="text-xs text-slate-400 mb-1">← 返回</div>
+                <div class="text-sm font-bold text-navy-900">課程全景主頁</div>
+              </button>
+            `}
+
+            ${nextModule ? `
+              <button onclick="navigateTo('${nextModule.id}')" class="text-right bg-white hover:border-navy-800 border border-slate-200 p-4 rounded-xl transition">
+                <div class="text-xs text-slate-400 mb-1">下一單元 →</div>
+                <div class="text-sm font-bold text-navy-900">單元 ${nextModule.number}：${nextModule.title}</div>
+              </button>
+            ` : `
+              <button onclick="navigateTo('home')" class="text-right bg-white hover:border-navy-800 border border-slate-200 p-4 rounded-xl transition">
+                <div class="text-xs text-slate-400 mb-1">瀏覽完畢 →</div>
+                <div class="text-sm font-bold text-navy-900">回到課程全景主頁</div>
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateTo(route, scrollTargetId = null) {
+      if (route === 'home') {
+        history.pushState(null, '', window.location.pathname);
+        renderHome(scrollTargetId);
+      } else {
+        history.pushState(null, '', '#' + route);
+        renderModulePage(route);
+      }
+    }
+
+    function handleHashChange() {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && hash.startsWith('module-')) {
+        renderModulePage(hash);
+      } else {
+        renderHome();
+      }
+    }
+
+    function toggleSimulatedVideo(moduleId) {
+      simulatedVideoMode = !simulatedVideoMode;
+      renderModulePage(moduleId);
+    }
+
+    function copyShareLink(moduleId, title) {
+      const url = window.location.origin + window.location.pathname + '#' + moduleId;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast(`已複製「${title}」專屬連結！可直接貼給 HR 或主管`);
+      }).catch(() => {
+        showToast(`連結網址：${url}`);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 3000);
+    }
+
+    function openConsultModal(topic = null) {
+      const modal = document.getElementById('consult-modal');
+      const topicInput = document.getElementById('inquiry-topic');
+      const feedback = document.getElementById('form-feedback');
+      feedback.classList.add('hidden');
+      if (topic) {
+        topicInput.value = `《教練式領導力》- ${topic} 內訓諮詢`;
+      } else {
+        topicInput.value = '全套 7 小時《教練式領導力》內訓規劃';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConsultModal() {
+      const modal = document.getElementById('consult-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const feedback = document.getElementById('form-feedback');
+      const formData = new FormData(form);
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString()
+      })
+      .then(() => {
+        feedback.textContent = '✓ 感謝您的諮詢！林祖威教練團隊已收到您的企業內訓需求，將於 1 個工作日內與您聯繫。';
+        feedback.classList.remove('hidden');
+        form.reset();
+      })
+      .catch(() => {
+        feedback.textContent = '✓ 已記錄您的諮詢資訊（若於本機預覽，正式部署至 Netlify 後將自動寄出通知信）。';
+        feedback.classList.remove('hidden');
+      });
+    }
+
+    window.addEventListener('popstate', handleHashChange);
+    initNavigation();
+    handleHashChange();
+  </script>
+</body>
+</html>
